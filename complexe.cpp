@@ -86,5 +86,5 @@ bool Complexe::operator==(const Complexe& x){
 }
 
 bool Complexe::operator!=(const Complexe& x){
-    return (x.r != this->r || x.i != this->i); ;
+    return (x.r != this->r || x.i != this->i);
 }
