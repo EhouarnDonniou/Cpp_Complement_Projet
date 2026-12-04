@@ -69,8 +69,8 @@ FTVector& FTVector:FFT() const{
 
     if(log-round_log == 0.){
 
-        FTVector u_pair();
-        FTVector u_impair();
+        FTVector u_pair(n/2);
+        FTVector u_impair(n/2);
 
         u_pair.DFT();
         u_impair.DFT();
@@ -80,7 +80,7 @@ FTVector& FTVector:FFT() const{
         }
     }
     else{
-
+        cout<<"c'est pas le bonne taille"<<endl;
     }
     return U;
 }

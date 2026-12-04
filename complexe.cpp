@@ -80,3 +80,11 @@ Complexe& Complexe::operator/=(const Complexe& x){
     return *this ;
 }
 
+
+bool Complexe::operator==(const Complexe& x){
+    return (x.r == this->r && x.i == this->i);
+}
+
+bool Complexe::operator!=(const Complexe& x){
+    return (x.r != this->r || x.i != this->i); ;
+}

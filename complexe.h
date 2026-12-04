@@ -18,6 +18,7 @@ class Complexe{
 
     //Fonctions de manipulation
         double modu()const;   //return le module de this
+        double norm()
         Complexe conj()const; //return le Complexe conjugué de this
 
     //Fonctions de get/affichage
@@ -36,6 +37,9 @@ class Complexe{
         Complexe& operator-=(const Complexe& x) ;
         Complexe& operator*=(const Complexe& x) ;
         Complexe& operator/=(const Complexe& x) ;
+
+        bool operator==(const Complexe& x) ;
+        bool operator!=(const Complexe& x) ;
 
     //Destructeur
         ~Complexe();

@@ -4,13 +4,14 @@
 
 #include <iostream>
 #include <cmath>
-#include<vector>
+#include <vector>
+#include "complexe.h"
 using namespace std ;
 
 class vector;
 
 
-class FTVector : public vector {
+class FTVector : public vector<Complexe>{
 
 private :
     
