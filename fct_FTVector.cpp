@@ -76,11 +76,18 @@ FTVector& FTVector:FFT() const{
         u_impair.DFT();
 
         for(int k=0;k<n;k++){
-            
+
         }
     }
     else{
         cout<<"c'est pas le bonne taille"<<endl;
     }
     return U;
+}
+
+void affiche (vector<double> &V){
+    // fonction std::for_each(first, last, f) 
+    // avec f de prototype en forme : void f(const Type &a);
+    for_each(V.cbegin(), V.cend(), [](const int n){cout<<n<<' ';});
+    cout<<endl;
 }
