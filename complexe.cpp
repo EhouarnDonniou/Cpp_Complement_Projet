@@ -48,36 +48,30 @@ Complexe& Complexe::operator=(const Complexe& x) {
     return *this ;
 }
 
-
-
-Complexe& Complexe::operator+=(const Complexe& x){
-    r = r + x.r ;
-    i = i +x.i ;
-    return *this ;
+void Complexe::operator+=(const Complexe& x){
+    r += x.r ;
+    i += x.i ;
 }
 
-Complexe& Complexe::operator-=(const Complexe& x){
-    r = r - x.r ;
-    i = i -x.i ;    
-    return *this ;
+void Complexe::operator-=(const Complexe& x){
+    r -= x.r ;
+    i -= x.i ;    
 }
 
-Complexe& Complexe::operator*=(const Complexe& x){
-    double reel = r * x.r - i*x.i;
-    double imaginaire = i *x.r + r*x.i ;
+void Complexe::operator*=(const Complexe& x){
+    double reel = r * x.r - i * x.i;
+    double imaginaire = i * x.r + r * x.i ;
     r=reel;
     i=imaginaire;
-    return *this ;
 }
 
-Complexe& Complexe::operator/=(const Complexe& x){
+void Complexe::operator/=(const Complexe& x){
     double den = x.r*x.r+x.i*x.i;
 
     double reel = (r*x.r+i*x.i)/den;
     double imaginaire = (-r*x.i+x.r*i)/den ;
     r=reel;
     i=imaginaire;
-    return *this ;
 }
 
 

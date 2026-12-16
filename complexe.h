@@ -18,10 +18,8 @@ class Complexe{
 
     //Fonctions de manipulation
         double modu()const;   //return le module de this
-        //double norm()conts;
         Complexe conj()const; //return le Complexe conjugué de this
 
-        Complexe exp();
         Complexe operator*(const double x) ;
 
     //Fonctions de get/affichage
@@ -33,7 +31,14 @@ class Complexe{
         Complexe operator+(const Complexe& x) ;
         Complexe& operator=(const Complexe& x) ;
         Complexe operator-(const Complexe& x) ;
+
         Complexe operator*(const Complexe& x) ;
+        template <class T>
+        Complexe operator*(T nmbr);
+
+
+        Complexe operator*() ;
+
         Complexe operator/(const Complexe& x) ;
 
         Complexe& operator+=(const Complexe& x) ;
@@ -47,5 +52,11 @@ class Complexe{
     //Destructeur
         ~Complexe();
 };
+
+template <class T>
+Complexe Complexe::operator*(T nmbr){
+    Complexe Result(r*nmbr,i*nmbr);
+    return Result;
+}
 
 #endif
