@@ -1,11 +1,8 @@
-#include <cstdio>
-#include <iostream>
-#include <ostream>
-#include <vector>
-
 #include "complexe.h"
-#include "ftvector.h"
+#include "ftfvector.h"
 
+#define _USE_MATH_DEFINES
+#include <cmath>
 using namespace std;
 
 // DFT
@@ -15,40 +12,61 @@ using namespace std;
 // /!\ je sais pas encore comment acceder aux valeurs de u !
 // /!\ exp((fact*k*j)/n) n'est pas compatible avec le type Complexe !
 
-FTVector& FTVector::DFT() const{
-    Complexe fact(0,-2*pi);
-    int n = this->size();
 
-    FTVector U; 
+FTVector::FTVector(int taille_vec)
+    : vector<Complexe>(taille_vec)
+{}
+
+Complexe FTVector::exp_complexe(const double& x)
+{
+    return Complexe(cos(x), sin(x));
+}
+
+FTVector FTVector::DFT()
+{
+    int n = size();
+
+    FTVector U;
     U.reserve(n);
 
-    for(int k=0;k<n;k++){
-        Complexe Sum;
-        for(int j=0;j<n;j++){
-            Sum+=u[j]*exp((fact*k*j)/n);
+    for(int k = 0; k < n; k++)
+    {
+        Complexe SOMME(0,0);
+
+        for(int j = 0; j < n; j++)
+        {
+            SOMME += (*this)[j] * exp_complexe((-2*M_PI*k*j)/n);
         }
-        U.pushback(Sum);
+
+        U.push_back(SOMME);
     }
 
     return U;
 }
-
 // DFT_Inv
 // -> renvoie le FTVector U comme transformée discrète inverse du FTVector u
 // utilisation : FTVector U = u.DFT_Inv();
-FTVector& FTVector::DFT_Inv() const{
-    Complexe fact(0,2*pi);
-    int n = this->size();
+
+
+
+FTVector FTVector::DFT_inverse() {
+
+    
+    int n = (*this).size();
 
     FTVector U; 
     U.reserve(n);
 
     for(int j=0;j<n;j++){
-        Complexe Sum;
-        for(int k=0;k<n;k++){
-            Sum+=u[j]*exp((fact*k*j)/n);
+
+        Complexe SOMME(0,0);
+
+        for(int k=0;k<n;k++)
+        {
+            SOMME += (*this)[j] * exp_complexe((-2*M_PI*k*j)/n);
         }
-        U.pushback(Sum/n);
+
+        U.push_back(SOMME/n);
     }
 
     return U;
@@ -57,8 +75,9 @@ FTVector& FTVector::DFT_Inv() const{
 // FFT
 // 
 // 
-FTVector& FTVector::FFT() const{
-    int n = this->size();
+FTVector FTVector::FFT() {
+    
+    int n = (*this).size();
 
     FTVector U; 
     U.reserve(n);
@@ -85,10 +104,14 @@ FTVector& FTVector::FFT() const{
     return U;
 }
 
-void FTVector::affiche(){
-    // fonction std::for_each(first, last, f) 
-    // avec f de prototype en forme : void f(const Type &a);
-    
-    for_each(this->cbegin(), this->cend(), [](const int n){cout<<n<<' ';});
-    cout<<endl;
+void affiche(vector<double> &V) const {
+    // Fonction std::for_each(first, last, f)
+    // avec f de prototype : void f(const Type &a);
+
+    for_each(this->V.begin(), this->V.cend(),
+             [](const double &n) {
+                 cout << n << ' ';
+             });
+
+    cout << endl;
 }
