@@ -17,7 +17,7 @@ using namespace std;
 
 FTVector& FTVector::DFT() const{
     Complexe fact(0,-2*pi);
-    int n = *this.size();
+    int n = this->size();
 
     FTVector U; 
     U.reserve(n);
@@ -38,7 +38,7 @@ FTVector& FTVector::DFT() const{
 // utilisation : FTVector U = u.DFT_Inv();
 FTVector& FTVector::DFT_Inv() const{
     Complexe fact(0,2*pi);
-    int n = *this.size();
+    int n = this->size();
 
     FTVector U; 
     U.reserve(n);
@@ -57,8 +57,8 @@ FTVector& FTVector::DFT_Inv() const{
 // FFT
 // 
 // 
-FTVector& FTVector:FFT() const{
-    int n = *this.size();
+FTVector& FTVector::FFT() const{
+    int n = this->size();
 
     FTVector U; 
     U.reserve(n);
@@ -85,9 +85,10 @@ FTVector& FTVector:FFT() const{
     return U;
 }
 
-void affiche (vector<double> &V){
+void FTVector::affiche(){
     // fonction std::for_each(first, last, f) 
     // avec f de prototype en forme : void f(const Type &a);
-    for_each(V.cbegin(), V.cend(), [](const int n){cout<<n<<' ';});
+    
+    for_each(this->cbegin(), this->cend(), [](const int n){cout<<n<<' ';});
     cout<<endl;
 }

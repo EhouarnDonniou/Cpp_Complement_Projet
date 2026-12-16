@@ -18,8 +18,11 @@ class Complexe{
 
     //Fonctions de manipulation
         double modu()const;   //return le module de this
-        double norm()
+        //double norm()conts;
         Complexe conj()const; //return le Complexe conjugué de this
+
+        Complexe exp();
+        Complexe operator*(const double x) ;
 
     //Fonctions de get/affichage
         void affiche() const;

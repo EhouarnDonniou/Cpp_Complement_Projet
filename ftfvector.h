@@ -6,6 +6,7 @@
 #include <cmath>
 #include <vector>
 #include "complexe.h"
+
 using namespace std ;
 
 class vector;
