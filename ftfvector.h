@@ -23,7 +23,7 @@ private :
 public :
     FTVector(int taille_vec=0);
 
-    void affiche(vector<double> &V) const;
+    void affiche() const;
     FTVector DFT();
     FTVector DFT_inverse();
     FTVector FFT();

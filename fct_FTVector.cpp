@@ -104,14 +104,11 @@ FTVector FTVector::FFT() {
     return U;
 }
 
-void affiche(vector<double> &V) const {
+void FTVector::affiche() const {
     // Fonction std::for_each(first, last, f)
     // avec f de prototype : void f(const Type &a);
 
-    for_each(this->V.begin(), this->V.cend(),
-             [](const double &n) {
-                 cout << n << ' ';
-             });
+    for_each(this->begin(), this->cend(),[](const Complexe& n){ n.affiche();});
 
     cout << endl;
 }
