@@ -1,5 +1,5 @@
 #include "complexe.h"
-#include "ftfvector.h"
+#include "ftvector.h"
 
 #define _USE_MATH_DEFINES
 #include <cmath>

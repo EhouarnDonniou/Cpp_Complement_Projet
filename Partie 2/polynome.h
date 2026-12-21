@@ -1,7 +1,10 @@
 #include <iostream>
 #include <assert.h>
-#include <assert.h>
+#include <vector>
 #include <cmath>
+
+#include "complexe.h"
+#include "ftvector.h"
 using namespace std ;
 
 #ifndef POLYNOME

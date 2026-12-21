@@ -1,0 +1,17 @@
+//TODO pas du tout correcte
+
+1-- Paramètres physiques
+    - Input user (fichier ou cli?)
+
+2-- A - dimentionnalisation
+
+3-- Re- dimentionnalisation
+
+4-- Affichage résultats
+
+5-- Rédaction README.md
+    - Compilation
+    - Explication du projet d'application
+    - Utilisation
+    
+6-- Rédaction du rapport

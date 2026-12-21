@@ -1,21 +1,20 @@
 #ifndef FTVECTOR
 #define FTVECTOR
 
-
+#include <algorithm>
+#include <cstdio>
 #include <iostream>
 #include <cmath>
 #include <vector>
+
 #include "complexe.h"
 
 using namespace std ;
 
-class vector;
-
-
-class FTVector : public vector<Complexe>{
+class FTVector : public std::vector<Complexe>{
 
 private :
-    
+    Complexe exp_complexe(const double& x);
 
 public :
     FTVector(int taille_vec=0);
