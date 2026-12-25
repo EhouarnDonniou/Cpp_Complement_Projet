@@ -63,7 +63,7 @@ FTVector FTVector::DFT_inverse() {
 
         for(int k=0;k<n;k++)
         {
-            SOMME += (*this)[j] * exp_complexe((-2*M_PI*k*j)/n);
+            SOMME += (*this)[k] * exp_complexe((2*M_PI*k*j)/n);
         }
 
         U.push_back(SOMME/n);
@@ -76,39 +76,45 @@ FTVector FTVector::DFT_inverse() {
 // 
 // 
 FTVector FTVector::FFT() {
-    
-    int n = (*this).size();
+    int n = size();
 
-    FTVector U; 
-    U.reserve(n);
+    // n doit être une puissance de 2
+    int reste = n;                        
+    while(reste > 1 && reste % 2 == 0)   
+    reste = reste / 2;
 
-    //check si n est une puissance de 2
-    float log = log2((float) n);  
-    float round_log = floor(log);
-
-    if(log-round_log == 0.){
-
-        FTVector u_pair(n/2);
-        FTVector u_impair(n/2);
-
-        u_pair.DFT();
-        u_impair.DFT();
-
-        for(int k=0;k<n;k++){
-
-        }
+    if(reste != 1){
+        cout << "c'est pas la bonne taille" << endl;
+    return FTVector();
     }
-    else{
-        cout<<"c'est pas le bonne taille"<<endl;
+    if(n == 1) return *this;
+
+
+
+    // séparation des indices pairs et impairs
+    FTVector u_pair(n/2), u_impair(n/2);
+    for(int k = 0; k < n/2; k++){
+        u_pair[k]   = (*this)[2*k];
+        u_impair[k] = (*this)[2*k+1];
+    }
+
+    // appels récursifs
+    FTVector P = u_pair.FFT();
+    FTVector I = u_impair.FFT();
+
+    // recombinaison
+    FTVector U(n);
+    for(int k = 0; k < n/2; k++){
+        U[k]     = P[k] + I[k] * exp_complexe(-2*M_PI*k/n);
+        U[k+n/2] = P[k] + I[k] * exp_complexe(-2*M_PI*(k+n/2)/n);
     }
     return U;
 }
 
 void FTVector::affiche() const {
-    // Fonction std::for_each(first, last, f)
-    // avec f de prototype : void f(const Type &a);
-
-    for_each(this->begin(), this->cend(),[](const Complexe& n){ n.affiche();});
-
+    for(int i = 0; i < size(); i++){
+        (*this)[i].affiche();
+        cout << " ";
+    }
     cout << endl;
 }

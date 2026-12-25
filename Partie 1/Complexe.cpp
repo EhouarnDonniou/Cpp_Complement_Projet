@@ -8,30 +8,30 @@ void Complexe::aff_cmplx(string s) const{
         cout<<s<<r<<" + "<<i<<"i"<<endl;
     }
 }
+void Complexe::affiche() const {
+    cout << "(" << r << ", " << i << ")";
+}
 
 /* Surcharge d'opérateurs classiques */
 
-Complexe Complexe::operator=(const Complexe& x){
-    Complexe equal(x.r , x.i) ;
-    return equal;
-}
 
-Complexe Complexe::operator+(const Complexe& x){
+
+Complexe Complexe::operator+(const Complexe& x) const{
     Complexe som(r + x.r , i + x.i) ;
     return som ;
 }
 
-Complexe Complexe::operator-(const Complexe& x){
+Complexe Complexe::operator-(const Complexe& x) const{
     Complexe diff(r - x.r , i - x.i) ;
     return diff ;
 }
 
-Complexe Complexe::operator*(const Complexe& x){
+Complexe Complexe::operator*(const Complexe& x) const{
     Complexe prod(r*x.r - i*x.i , r*x.i + i*x.r) ;
     return prod;
 }
 
-Complexe Complexe::operator/(const Complexe& x){
+Complexe Complexe::operator/(const Complexe& x) const{
     if(x.r==0 && x.i==0){
         cout<<"Well fuck, div par C0"<<endl;
         exit(1);

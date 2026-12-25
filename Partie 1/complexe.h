@@ -14,13 +14,15 @@ class Complexe{
         double i; //Partie imaginaire
 
     public :
+
     // Contructeurs
         explicit Complexe(double x=0 , double y=0):r(x), i(y) {}
 
         // Fonctions de get/affichage
         void aff_cmplx(string s) const;
         double Im() const{return i;}
-        double Re() const{return r;} 
+        double Re() const{return r;}
+        void affiche() const;
 
     //Fonctions de manipulation
         double modu() const{return sqrt(r*r+i*i);}                       //return le module de this
@@ -29,26 +31,25 @@ class Complexe{
 
     //Opérateurs surchargés                     
         // Templates-> type T : int,double,float
-        Complexe operator=(const Complexe& x);
 // +
         template <class T>                      
-        Complexe operator+(const T nmbr);   
-        Complexe operator+(const Complexe& x);
+        Complexe operator+(const T nmbr) const;   
+        Complexe operator+(const Complexe& x) const;
 
 // - 
         template <class T>                      
-        Complexe operator-(const T nmbr);  
-        Complexe operator-(const Complexe& x);
+        Complexe operator-(const T nmbr) const;  
+        Complexe operator-(const Complexe& x) const;
     
 // *
         template <class T>                      
-        Complexe operator*(const T nmbr);       
-        Complexe operator*(const Complexe& x);
+        Complexe operator*(const T nmbr) const;       
+        Complexe operator*(const Complexe& x) const;
 
 // /
         template <class T>                      
-        Complexe operator/(const T nmbr);  
-        Complexe operator/(const Complexe& x);
+        Complexe operator/(const T nmbr) const;  
+        Complexe operator/(const Complexe& x) const;
 
 // +=
         template <class T>                      
@@ -78,29 +79,29 @@ class Complexe{
         // Dest. par défaut, pas besoin de redéfinir
 };
 
-#endif
+
 
 /* Templates opérateurs classiques */
 template <class T>
-Complexe Complexe::operator+(const T nmbr){
+Complexe Complexe::operator+(const T nmbr) const{
     Complexe som(r+(double)nmbr,i); 
     return som;
 }
 
 template <class T>
-Complexe Complexe::operator-(const T nmbr){
+Complexe Complexe::operator-(const T nmbr) const{
     Complexe diff(r-(double)nmbr,i);
     return diff;
 }
 
 template <class T>
-Complexe Complexe::operator*(const T nmbr){
+Complexe Complexe::operator*(const T nmbr) const{
     Complexe prod(r*(double)nmbr,i*(double)nmbr);
     return prod;
 }
 
 template <class T>
-Complexe Complexe::operator/(const T nmbr){
+Complexe Complexe::operator/(const T nmbr) const{
     if(nmbr!=0){
         Complexe quot(r/(double)nmbr,i/(double)nmbr);
         return quot;
@@ -130,3 +131,4 @@ void Complexe::operator/=(const T nmbr){
     }
 }
 
+#endif

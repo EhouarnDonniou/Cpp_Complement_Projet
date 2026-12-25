@@ -6,8 +6,8 @@
     X modu()        (module)
     X conjug()
 
-    X +,-,*,/       -> Check division !!! 
-    X +=,-=,*=,/=   -> Check division !!! 
+    X +,-,*,/        
+    X +=,-=,*=,/=   
     X ==,!=         -> in .h
 
 2-- Class FTVector
